@@ -1,97 +1,106 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# ChatApp
 
-# Getting Started
+A simple chat application for assessment.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## What's Inside
 
-## Step 1: Start Metro
+Basic chat app where you can:
+- See a list of contacts
+- View messages from each contact
+- Send messages (they show up right away)
+- Check out user profiles
+- Block/unblock users if needed
+- View app settings
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## Built
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+I organized the code into folders by feature. Each feature has three parts:
 
-```sh
-# Using npm
-npm start
+**Example: Chats feature**
+- `ChatsScreen.js` - What you see (the UI)
+- `ChatsController.js` - The logic (how it works)
+- `ChatsServices.js` - Talking to the API
 
-# OR using Yarn
-yarn start
+Structure looks like this:
+```
+src/
+  screens/
+    chats/          (list of conversations)
+    chat/           (individual chat messages)
+    profile/        (user profile page)
+    settings/       (app settings)
+  navigation/       (how you move between screens)
+  store/            (keeps track of blocked users)
+  api/              (handles API requests)
 ```
 
-## Step 2: Build and run your app
+This makes it easy to find stuff and change things without breaking other parts.
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+## Tech Stack
 
-### Android
+- React Native CLI
+- Zustand
+- React Query for caching API data
+- React Navigation for moving between screens
+- Axios for API calls
+- React Native Vector Icons for the icons
 
-```sh
-# Using npm
-npm run android
+## Setup
 
-# OR using Yarn
-yarn android
-```
+You'll need Node.js and React Native set up on your machine.
 
-### iOS
+# Install packages
+npm install
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+# For iOS (Mac only)
+cd ios && pod install && cd ..
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+# Run on Android
+npx react-native run-android
 
-```sh
-bundle install
-```
+# Run on iOS
+npx react-native run-ios
 
-Then, and every time you update your native dependencies, run:
 
-```sh
-bundle exec pod install
-```
+## API
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+Using https://responserift.dev/ for the backend:
+- `/api/users` - gets the contacts list
+- `/api/users/:id` - gets one user's info
+- `/api/posts?userId=:id` - gets messages for a user
+- `/api/posts` - sends a new message
 
-```sh
-# Using npm
-npm run ios
+## Cool Things I Added
 
-# OR using Yarn
-yarn ios
-```
+**Infinite Scroll**: The contacts list loads more people as you scroll down. It fetches 10 at a time so it's not slow.
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+**Optimistic Updates**: When you send a message, it shows up immediately. If the API call fails, it removes it.
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+**Caching**: React Query caches API responses so you don't have to wait every time you open a chat. It's pretty smart about when to refresh.
 
-## Step 3: Modify your app
+**Block/Unblock**: This uses Zustand to remember which users you blocked. It works across all screens.
 
-Now that you have successfully run the app, let's make changes!
+## Building APK
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+To build the Android APK:
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+cd android
+./gradlew assembleRelease
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
 
-## Congratulations! :tada:
+The APK will be at: `android/app/build/outputs/apk/release/app-release.apk`
 
-You've successfully run and modified your React Native App. :partying_face:
+## Notes
 
-### Now what?
+I kept things simple on purpose. No fancy animations or complex features - just the basics working well. The code is easy to read and each part does one thing.
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+I used some AI tools to help with debugging and to check my React Query setup.
 
-# Troubleshooting
+## What I Learned
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+- React Query is really good for managing server data
+- Zustand is way simpler than Redux for basic global state
+- Separating screens into Screen/Controller/Service makes the code cleaner
+- Optimistic updates make apps feel way more responsive
 
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+7 December 2025
